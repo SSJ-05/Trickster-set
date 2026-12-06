@@ -49,4 +49,7 @@ Observations:
    The dispatch pattern is the point, the string type is interchangeable
 
 # Conclusion:
-I initially expected the comparison to reveal a significant dispatch-cost difference between a manually tagged representation and std::variant. The generated assembly showed that both compile into straightforward discriminator-based dispatch. Under the chosen heterogeneous workload, the dominant observable difference was representation size: the tagged representation occupied 168 bytes while the variant occupied 64 bytes, resulting in substantially different traversal footprints. This experiment therefore demonstrates that representation and memory locality can matter more than the surface-level abstraction used to express runtime polymorphism
+I initially expected the comparison to reveal a significant dispatch-cost difference between a manually tagged representation and std::variant. 
+The generated assembly showed that both compile into straightforward discriminator-based dispatch. 
+Under the chosen heterogeneous workload, the dominant observable difference was representation size: the tagged representation occupied 168 bytes while the variant occupied 64 bytes, resulting in substantially different traversal footprints. 
+This experiment therefore demonstrates that representation and memory locality can matter more than the surface-level abstraction used to express runtime polymorphism
