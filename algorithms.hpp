@@ -23,7 +23,7 @@ std::size_t branchless_lower_bound ( const T* arr, const std::size_t n, const U 
 			? val
 			: pos;
 	}
-	return pos;
+	return pos + ( arr[pos] < key );
 }
 
 
