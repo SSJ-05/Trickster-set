@@ -1,5 +1,5 @@
 // a toy gaming project // turn based game // 18.12.26 // ZeroK
-// experiment - compressing Enemy size thru bitfields
+// experiment - compressing Enemy size thru bitfields and testing designated initializers in C++20
 #include <bits/stdc++.h>
 
 using namespace std;
