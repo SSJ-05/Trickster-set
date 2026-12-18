@@ -8,15 +8,13 @@ int main() {
 	cin.tie(nullptr); cout.tie(nullptr);
 
 
-	enum { up= 0, down= 1, eleft= 2, eright= 3 };
-	bitset<4> pos;
-	pos.set(up);
-	pos.reset(down);
-	pos.reset(eleft);
-	pos.set(eright);
+	enum { eUp= 0, eDown= 1, eLeft= 2, eRight= 3 };
+	bitset<4> pos;	// bits default init to 0
+	pos.set(eUp);
+	pos.set(eRight);
 
-	cout << "in air  : " << ( pos.test(up)  ? "yes\n" : "no\n" );
-	cout << "on land : " << ( pos.test(down)? "yes\n" : "no\n" );
+	cout << "in air  : " << ( pos.test(eUp)  ? "yes\n" : "no\n" );
+	cout << "on land : " << ( pos.test(eDown)? "yes\n" : "no\n" );
 
 
 	// positional bitmasks
@@ -35,5 +33,15 @@ int main() {
 	cout << "in air  : " << ( player_pos & pos_up   ? "Yes\n" : "No\n" );
 	cout << "on land : " << ( player_pos & pos_down ? "Yes\n" : "No\n" );
 
+	
+	// bitmask win over bitset
+	// lower size and ABI
+	// single instruction/branchless reads for pos changes
+
+	// bitset win over bitmask
+	// readability and safety over manual bit manipulation
+	// bounds checking with test
+
+	
 	return 0;
 }
