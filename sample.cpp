@@ -14,7 +14,7 @@ int main() {
 		uint32_t isAlive : 1	{ 1 };
 		uint32_t health  : 10	{};
 		uint32_t attack  : 4	{};
-		uint32_t 	 : 17; 	// padding (optional) - to reach 4 bytes
+		uint32_t 	     : 17; 	// padding (optional) - to reach 4 bytes
 	};
 	static_assert( sizeof(Enemy) == 4 );
 	Enemy en { .isAlive= 1, .health= 100, .attack= 8 };
