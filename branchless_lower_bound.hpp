@@ -11,7 +11,10 @@ namespace zerok {
 // invariant: n should be power of 2
 template <typename T, typename U>
 __attribute__(( hot ))
-std::size_t branchless_lower_bound ( const T* arr, const std::size_t n, const U key ) {
+std::size_t branchless_lower_bound ( const T* arr, 
+									 const std::size_t n, 
+									 const U key ) 
+{
 
 	std::size_t pos {};
 
@@ -19,9 +22,9 @@ std::size_t branchless_lower_bound ( const T* arr, const std::size_t n, const U 
 
 		const std::size_t val  =  pos | step ;
 
-		pos  =  ( arr[ val - 1 ] < key )
-			? val
-			: pos;
+		pos  =  ( arr[val - 1] < key )
+				? val
+				: pos;
 	}
 	return pos + ( arr[pos] < key );
 }
