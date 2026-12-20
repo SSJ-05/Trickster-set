@@ -36,17 +36,17 @@ int main() {
 
 	while ( en.isAlive && he.isAlive ) {
 
-		en.health -= 10;
+		en.health -= he.attack;
 		if ( en.health <= 0 ) { 
-			en.health = 0; 
+			en.health  = 0; 
 			en.isAlive = 0; 
 			break;
 		}
 		cout << "Hero attacks. Enemy health reduces to " << en.health << '\n';
 
-		he.health -= 8;
+		he.health -= en.attack;
 		if ( he.health <= 0 ) { 
-			he.health = 0; 
+			he.health  = 0; 
 			he.isAlive = 0; 
 			break;
 		}
