@@ -5,7 +5,7 @@
 #include <iostream>
 
 // relative floating point comparison
-// fractional tolerance
+// return true if diff b/w a and b is within fractional tolerance of relEpsilon
 template <std::floating_point T>
 constexpr bool approxEqual_rel ( T a, T b, T relEpsilon ) noexcept 
 {
@@ -28,8 +28,8 @@ int main() {
 	std::ios::sync_with_stdio(false);
 	std::cin.tie(nullptr); std::cout.tie(nullptr);
 
-	constexpr float a { 0.0f };
-	constexpr float b { 1.0e-7f };
+	constexpr float a { 1.0e6f };
+	constexpr float b { 1.0e6f + 0.005f };
 
 	// domain tuned - not global values
 	constexpr float relEps { 1e-8f };
