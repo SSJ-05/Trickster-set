@@ -1,16 +1,26 @@
 // template func for comparing floats // 21.12.26 // ZeroK
 #include <algorithm>
 #include <cmath>
-#include <limits>
 #include <concepts>
 #include <iostream>
 
-template<std::floating_point T>
-constexpr bool approxEqual ( T a, T b ) noexcept 
+// relative floating point comparison
+// fractional tolerance
+template <std::floating_point T>
+constexpr bool approxEqual_rel ( T a, T b, T relEpsilon ) noexcept 
 {
-	const T scale { std::max( { T{1}, std::abs(a), std::abs(b) } ) };
+	const T scale { std::max( std::abs(a), std::abs(b) ) };
+	return ( std::abs(a - b) <= scale * relEpsilon );
+}
 
-	return ( std::abs(a - b) <= scale * std::numeric_limits<T>::epsilon() );
+
+// absEpsilon acts as near-zero floor before falling back to relEpsilon
+// note the parameter order - relative epsilon before absolute epsilon
+template <std::floating_point T>
+constexpr bool approxEqual_abs ( T a, T b, T relEpsilon, T absEpsilon ) noexcept 
+{
+	if ( std::abs(a - b) <= absEpsilon ) return true;
+	return  approxEqual_rel( a, b, relEpsilon );
 }
 
 
@@ -20,9 +30,14 @@ int main() {
 
 	constexpr float a { 0.0f };
 	constexpr float b { 1.0e-7f };
+
+	// domain tuned - not global values
+	constexpr float relEps { 1e-8f };
+	constexpr float absEps { 1e-12f };
 	
-	constexpr bool ok { approxEqual( a, b ) };
+	constexpr bool ok { approxEqual_abs( a, b, relEps, absEps ) };
 	std::cout << ( ok ? "yes\n" : "no\n" );
 
 	return 0;
 }
+
