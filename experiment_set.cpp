@@ -211,7 +211,7 @@ struct overloaded : Ts... { using Ts::operator()...; };
 
 template <typename T>
 using VariantPtr = std::variant<std::monostate, std::nullptr_t, T*>;
-//				   None^^	   Null^^	Valid^
+//				                      None^^	   Null^^	Valid^
 template <typename T>
 [[ nodiscard ]]
 T* process_variant_ptr ( const VariantPtr<T>& vp ) noexcept {
